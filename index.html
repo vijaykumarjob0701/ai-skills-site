@@ -2,7 +2,8 @@
 layout: default
 title: AI Skills
 ---
-{% assign skills = site.data.skills | where_exp: "s", "s.status == 'submitted' or s.status == 'live'" %}
+{% assign skills = "" | split: "" %}
+{% for s in site.data.skills %}{% if s.status == 'submitted' or s.status == 'live' %}{% assign skills = skills | push: s %}{% endif %}{% endfor %}
 <section class="intro">
   <p class="eyebrow">AI Skills</p>
   <h1>Skills for AI coding agents</h1>
