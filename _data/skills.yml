@@ -3,8 +3,12 @@
 # Only skills with status "submitted" or "live" appear on the page.
 # Any other status (for example "packaged" or "rejected") keeps the skill hidden.
 # If listing_url is empty, the button links to the Agensi creator page.
-# Source of truth: agensi/LISTINGS.md and agensi/<slug>/listing.md in the
-# private ai-skills repo. Copy listing text only. Never copy skill files.
+# access must be "free" or "paid". price must match what Agensi shows
+# (Free, or the amount and currency, for example $6).
+# For live skills, copy access and price from the public Agensi listing.
+# For submitted skills (not yet public), copy from agensi/LISTINGS.md.
+# Source of listing text: agensi/LISTINGS.md and agensi/<slug>/listing.md
+# in the private ai-skills repo. Copy listing text only. Never copy skill files.
 
 - slug: hallucinated-dependency-check
   name: "Hallucinated Package Checker: Stop Slopsquatting Installs"
@@ -24,9 +28,10 @@
     ok       npm   zod
     Verdict: BLOCK until the 2 HIGH findings are resolved
     and the 4 real packages are declared.
-  price: Free for now
-  status: submitted
-  listing_url: ""
+  access: free
+  price: Free
+  status: live
+  listing_url: https://www.agensi.io/skills/hallucinated-package-checker-stop-slopsquatting-installs
 
 - slug: llm-judge-bias-check
   name: "LLM Judge Bias Check: Position and Length Swap Test"
@@ -45,9 +50,10 @@
     Verdict: NOT trustworthy as-is: conflict rate 45% is above 30%;
     strong length preference.
   demo_note: Bundled synthetic data, deliberately biased for the demo.
-  price: Free for now
-  status: submitted
-  listing_url: ""
+  access: free
+  price: Free
+  status: live
+  listing_url: https://www.agensi.io/skills/llm-judge-bias-check-position-and-length-swap-test
 
 # Skills that are only packaged (not yet submitted to Agensi) are deliberately
 # not listed here. This repo is public. Add a skill when it is submitted.

@@ -42,6 +42,10 @@ h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.
 .meta { margin: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
 .chip { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
 .chip--status { background: transparent; border: 1px solid var(--rule); color: var(--ink-muted); }
+.chip--access { letter-spacing: .02em; text-transform: uppercase; }
+.chip--free { background: var(--accent-soft); color: var(--accent); }
+.chip--paid { background: var(--accent); color: var(--bg); }
+.chip--price { background: transparent; border: 1px solid var(--rule); color: var(--ink); }
 .bullets { margin: 0 0 1rem; padding-left: 1.2rem; font-size: .95rem; }
 .bullets li + li { margin-top: .35rem; }
 .demo { margin: 0 0 1.25rem; border-top: 1px solid var(--rule); padding-top: .75rem; }

@@ -21,6 +21,11 @@ title: AI Skills
   <li>
     <article class="skill-card" id="{{ s.slug }}">
       <p class="meta">
+        {% if s.access == 'paid' %}
+        <span class="chip chip--access chip--paid">Paid</span>
+        {% else %}
+        <span class="chip chip--access chip--free">Free</span>
+        {% endif %}
         <span class="chip chip--price">{{ s.price }}</span>
         <span class="chip chip--status chip--{{ s.status }}">{% if s.status == 'live' %}Live on Agensi{% else %}Submitted to Agensi{% endif %}</span>
       </p>
@@ -37,7 +42,7 @@ title: AI Skills
         {% if s.demo_note %}<p class="demo-note">{{ s.demo_note }}</p>{% endif %}
       </details>
       {% endif %}
-      <p class="cta"><a class="button" href="{{ link }}" rel="noopener">Get it on Agensi</a></p>
+      <p class="cta"><a class="button" href="{{ link }}" rel="noopener">{% if s.access == 'paid' %}Buy on Agensi{% else %}Get it free on Agensi{% endif %}</a></p>
     </article>
   </li>
 {% endfor %}
