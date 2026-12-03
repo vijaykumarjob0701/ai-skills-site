@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/assets/brand/apple-touch-icon.png' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="{{ site.main_site_url }}">
+        {% include brand-mark.html %}
+        <span>The Intelliwise</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ site.blog_url }}">Blogs</a>
+        <a href="{{ '/' | relative_url }}" aria-current="page">AI Skills</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><div class="wrap">{{ content }}</div></main>
+  <footer class="site-footer">
+    <div class="wrap bar">
+      <p class="footer-copy">{% include brand-mark.html class="brand-mark--footer" %}
+        <span>© {{ site.time | date: '%Y' }} {{ site.author.name }} · {{ site.author.location }}</span></p>
+      <p>Skills are sold and delivered by <a href="{{ site.agensi_creator_url }}">Agensi</a>.
+        <a href="https://github.com/vijaykumarjob0701/ai-skills-site">Source</a></p>
+    </div>
+  </footer>
+</body>
+</html>

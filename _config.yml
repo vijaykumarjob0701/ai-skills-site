@@ -1,0 +1,25 @@
+theme: null
+title: AI Skills by Vijay Kumar
+description: >-
+  Practical SKILL.md playbooks for AI coding agents, published on Agensi by
+  Vijay Kumar in Dublin.
+author:
+  name: Vijay Kumar
+  location: Dublin, Ireland
+url: "https://ai-skills.theintelliwise.com"
+baseurl: ""
+lang: en
+timezone: Europe/Dublin
+# Where "Get it on Agensi" points when a skill has no listing_url yet.
+agensi_creator_url: https://www.agensi.io/creators/vijay-kumar-1
+main_site_url: https://theintelliwise.com/
+blog_url: https://blogs.theintelliwise.com/
+image: /assets/brand/og-image.png
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-skills.theintelliwise.com/sitemap.xml

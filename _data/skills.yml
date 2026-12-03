@@ -1,0 +1,53 @@
+# Skills shown on https://ai-skills.theintelliwise.com
+#
+# Only skills with status "submitted" or "live" appear on the page.
+# Any other status (for example "packaged" or "rejected") keeps the skill hidden.
+# If listing_url is empty, the button links to the Agensi creator page.
+# Source of truth: agensi/LISTINGS.md and agensi/<slug>/listing.md in the
+# private ai-skills repo. Copy listing text only. Never copy skill files.
+
+- slug: hallucinated-dependency-check
+  name: "Hallucinated Package Checker: Stop Slopsquatting Installs"
+  summary: Catches AI-invented and look-alike packages in your Python and JavaScript code before you install them.
+  bullets:
+    - Extracts new imports from a diff or a whole repo, ignoring the standard library and your own modules.
+    - Checks each name against the live PyPI and npm registries and flags packages that do not exist.
+    - Flags look-alike names and packages first published in the last 30 days.
+    - Cross-checks imports against requirements, pyproject and package.json and lists any that are undeclared.
+    - Reports a clear verdict with a replacement for every risky name, and fails closed when the network is down.
+  demo_request: Review the new imports in sample.patch for fake or risky packages. Check the manifest too.
+  demo_result: |
+    missing  pypi  py_fake_cryptography_pkg  (no such package)
+    ok       pypi  requests
+    ok       pypi  yaml -> PyYAML
+    missing  npm   sleep-promise-fast-xyz-123  (no such package)
+    ok       npm   zod
+    Verdict: BLOCK until the 2 HIGH findings are resolved
+    and the 4 real packages are declared.
+  price: Free for now
+  status: submitted
+  listing_url: ""
+
+- slug: llm-judge-bias-check
+  name: "LLM Judge Bias Check: Position and Length Swap Test"
+  summary: Tests whether your LLM judge is biased by answer order or answer length, and ends with a plain trust verdict.
+  bullets:
+    - Builds both orderings of every A/B pair so the judge sees each answer in each position.
+    - Measures how often the verdict flips with order, with a 95% confidence interval.
+    - Compares how often the longer answer wins for the judge and for humans.
+    - Reports agreement with human labels as exact match and Cohen's kappa.
+    - Runs sanity checks on identical and empty answers, then gives a clear verdict.
+  demo_request: I judged 60 answer pairs twice, once in each order. Is my judge trustworthy?
+  demo_result: |
+    Conflict rate (verdict flips with order): 45.0%  (95% CI 33.1% to 57.5%)
+    First-slot win rate: 0.68  (0.50 = no position bias)
+    Longer answer wins (judge): 0.85 | (human): 0.51
+    Verdict: NOT trustworthy as-is: conflict rate 45% is above 30%;
+    strong length preference.
+  demo_note: Bundled synthetic data, deliberately biased for the demo.
+  price: Free for now
+  status: submitted
+  listing_url: ""
+
+# Skills that are only packaged (not yet submitted to Agensi) are deliberately
+# not listed here. This repo is public. Add a skill when it is submitted.

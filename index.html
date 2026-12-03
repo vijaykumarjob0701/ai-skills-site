@@ -1,0 +1,44 @@
+---
+layout: default
+title: AI Skills
+---
+{% assign skills = site.data.skills | where_exp: "s", "s.status == 'submitted' or s.status == 'live'" %}
+<section class="intro">
+  <p class="eyebrow">AI Skills</p>
+  <h1>Skills for AI coding agents</h1>
+  <p class="lede">Small, tested SKILL.md playbooks that work in Claude Code, Cursor, Codex CLI and other agents that read skills.
+    I publish them on <a href="{{ site.agensi_creator_url }}">Agensi</a>.</p>
+</section>
+
+{% if skills.size == 0 %}
+<p class="empty">No skills are listed yet. Check back soon.</p>
+{% else %}
+<ul class="skill-grid">
+{% for s in skills %}
+  {% assign link = s.listing_url | default: site.agensi_creator_url %}
+  {% if link == "" %}{% assign link = site.agensi_creator_url %}{% endif %}
+  <li>
+    <article class="skill-card" id="{{ s.slug }}">
+      <p class="meta">
+        <span class="chip chip--price">{{ s.price }}</span>
+        <span class="chip chip--status chip--{{ s.status }}">{% if s.status == 'live' %}Live on Agensi{% else %}Submitted to Agensi{% endif %}</span>
+      </p>
+      <h2>{{ s.name }}</h2>
+      <p class="summary">{{ s.summary }}</p>
+      <ul class="bullets">
+        {% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% if s.demo_result != "" and s.demo_result %}
+      <details class="demo">
+        <summary>See it in action</summary>
+        <p class="demo-request"><strong>Request:</strong> {{ s.demo_request }}</p>
+        <pre><code>{{ s.demo_result | strip }}</code></pre>
+        {% if s.demo_note %}<p class="demo-note">{{ s.demo_note }}</p>{% endif %}
+      </details>
+      {% endif %}
+      <p class="cta"><a class="button" href="{{ link }}" rel="noopener">Get it on Agensi</a></p>
+    </article>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}
